@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Executive Dashboard Production</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Poppins',sans-serif;
+    background:#0f172a;
+    overflow:hidden;
+    color:white;
+}
+
+/* BACKGROUND EFFECT */
+body::before{
+    content:'';
+    position:fixed;
+    width:600px;
+    height:600px;
+    background:rgba(0,170,255,0.15);
+    border-radius:50%;
+    top:-200px;
+    right:-200px;
+    filter:blur(100px);
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:rgba(0,255,170,0.08);
+    border-radius:50%;
+    bottom:-200px;
+    left:-200px;
+    filter:blur(100px);
+}
+
+/* DASHBOARD */
+#dashboard{
+    position:relative;
+    z-index:2;
+    height:100vh;
+    display:flex;
+    flex-direction:column;
+}
+
+/* HEADER */
+.header{
+    background:rgba(255,255,255,0.05);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(255,255,255,0.1);
+
+    padding:18px 30px;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.title h1{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:1px;
+}
+
+.title p{
+    font-size:14px;
+    color:#cbd5e1;
+    margin-top:5px;
+}
+
+/* INFO */
+.info-box{
+    display:flex;
+    align-items:center;
+    gap:15px;
+}
+
+.live{
+    background:#16a34a;
+    padding:8px 16px;
+    border-radius:30px;
+    font-size:13px;
+    font-weight:600;
+
+    animation:blink 1.5s infinite;
+
+    box-shadow:0 0 15px rgba(34,197,94,0.5);
+}
+
+@keyframes blink{
+
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:0.5;
+    }
+
+    100%{
+        opacity:1;
+    }
+
+}
+
+.clock{
+    background:rgba(255,255,255,0.08);
+    padding:10px 16px;
+    border-radius:14px;
+    font-size:14px;
+    font-weight:500;
+}
+
+/* MENU */
+.menu{
+    padding:15px 20px;
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+
+    background:rgba(255,255,255,0.03);
+
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+/* BUTTON */
+.menu button{
+
+    background:linear-gradient(135deg,#0284c7,#06b6d4);
+
+    border:none;
+    color:white;
+
+    padding:14px 22px;
+
+    border-radius:16px;
+
+    cursor:pointer;
+
+    font-size:14px;
+    font-weight:600;
+
+    transition:0.3s;
+
+    box-shadow:
+        0 5px 15px rgba(0,0,0,0.3);
+
+}
+
+/* HOVER */
+.menu button:hover{
+
+    transform:translateY(-3px) scale(1.03);
+
+    box-shadow:
+        0 10px 25px rgba(0,170,255,0.45);
+
+}
+
+/* ACTIVE BUTTON */
+.menu button.active{
+
+    animation:liveButton 1s infinite;
+
+    box-shadow:
+        0 0 10px rgba(0,255,255,0.8),
+        0 0 25px rgba(0,255,255,0.5);
+
+    transform:scale(1.03);
+
+}
+
+/* ACTIVE ANIMATION */
+@keyframes liveButton{
+
+    0%{
+        opacity:1;
+    }
+
+    50%{
+        opacity:0.6;
+    }
+
+    100%{
+        opacity:1;
+    }
+
+}
+
+/* FULLSCREEN BUTTON */
+.fullscreen-btn{
+    background:linear-gradient(135deg,#f59e0b,#f97316)!important;
+}
+
+/* CONTENT */
+.content{
+    flex:1;
+    padding:18px;
+}
+
+/* FRAME */
+.frame-wrapper{
+
+    width:100%;
+    height:100%;
+
+    border-radius:24px;
+
+    overflow:hidden;
+
+    background:white;
+
+    box-shadow:
+        0 10px 40px rgba(0,0,0,0.5),
+        inset 0 0 0 1px rgba(255,255,255,0.1);
+
+}
+
+iframe{
+    width:100%;
+    height:100%;
+    border:none;
+}
+
+/* FOOTER */
+.footer{
+
+    height:45px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    font-size:13px;
+
+    color:#94a3b8;
+
+    background:rgba(255,255,255,0.03);
+
+    border-top:1px solid rgba(255,255,255,0.08);
+
+}
+
+/* RUNNING TEXT */
+.running-text{
+
+    height:38px;
+
+    display:flex;
+    align-items:center;
+
+    background:#020617;
+
+    border-top:1px solid rgba(255,255,255,0.08);
+
+    color:#38bdf8;
+
+    font-size:13px;
+
+    font-weight:500;
+
+    overflow:hidden;
+
+}
+
+.running-text marquee{
+
+    padding-top:2px;
+
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+
+    .header{
+        flex-direction:column;
+        gap:15px;
+        align-items:flex-start;
+    }
+
+    .menu{
+        overflow:auto;
+    }
+
+    .menu button{
+        min-width:220px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="dashboard">
+
+    <!-- HEADER -->
+    <div class="header">
+
+        <div class="title">
+
+            <h1>
+                EXECUTIVE PRODUCTION DASHBOARD
+            </h1>
+
+            <p>
+                Monitoring Reject Production
+                PT. DUTA NICHIRINDO PRATAMA
+            </p>
+
+        </div>
+
+        <div class="info-box">
+
+            <div class="live">
+                ● LIVE DATA
+            </div>
+
+            <div class="clock">
+                ⏱ <span id="updateTime"></span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- MENU -->
+    <div class="menu">
+
+        <button
+            class="active"
+            onclick="loadPage(this,'rejecthtmlsemapr.html')">
+
+            Seaming April '26'
+
+        </button>
+
+        <button
+            onclick="loadPage(this,'rejecthtmlassapr.html')">
+
+            Assembling April '26'
+
+        </button>
+
+        <button
+            onclick="loadPage(this,'rejectseammei.html')">
+
+            Seaming Mei '26'
+
+        </button>
+
+        <button
+            onclick="loadPage(this,'rejectassmei.html')">
+
+            Assembling Mei '26'
+
+        </button>
+
+        <button
+            onclick="loadPage(this,'rejectprtmei.html')">
+
+            Printing Mei '26'
+
+        </button>
+
+        <button
+            onclick="loadPage(this,'rejectinjmei.html')">
+
+            Injection Mei '26'
+
+        </button>
+
+        <button
+            class="fullscreen-btn"
+            onclick="toggleFullscreen()">
+
+            ⛶ Fullscreen
+
+        </button>
+
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <div class="frame-wrapper">
+
+            <iframe
+                id="frame"
+                src="rejecthtmlsemapr.html">
+            </iframe>
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div class="footer">
+
+        Executive Monitoring System
+        •
+        Quality Control Division
+
+    </div>
+
+    <!-- RUNNING TEXT -->
+    <div class="running-text">
+
+        <marquee scrollamount="6">
+
+            Executive Monitoring System •
+            Reject Production Realtime •
+            Quality Control Division •
+            PT. DUTA NICHIRINDO PRATAMA •
+
+            Last Monitoring Update :
+            <span id="runningTime"></span>
+
+        </marquee>
+
+    </div>
+
+</div>
+
+<script>
+
+/* CLOCK */
+function updateTime(){
+
+    const now = new Date();
+
+    const options = {
+
+        weekday:'long',
+        day:'2-digit',
+        month:'long',
+        year:'numeric'
+
+    };
+
+    const date = now.toLocaleDateString(
+        'id-ID',
+        options
+    );
+
+    const time = now.toLocaleTimeString(
+        'id-ID',
+        {
+            hour:'2-digit',
+            minute:'2-digit',
+            second:'2-digit'
+        }
+    );
+
+    document.getElementById("updateTime")
+    .innerHTML =
+    `${date} | ${time} WIB`;
+
+    document.getElementById("runningTime")
+    .innerHTML =
+    `${date} | ${time} WIB`;
+
+}
+
+updateTime();
+
+setInterval(updateTime,1000);
+
+/* LOAD PAGE */
+function loadPage(button,page){
+
+    // REMOVE ACTIVE
+    document
+    .querySelectorAll('.menu button')
+    .forEach(btn => {
+
+        btn.classList.remove('active');
+
+    });
+
+    // ADD ACTIVE
+    button.classList.add('active');
+
+    // LOAD IFRAME
+    document.getElementById("frame").src = page;
+
+}
+
+/* AUTO REFRESH IFRAME */
+setInterval(() => {
+
+    document
+    .getElementById("frame")
+    .contentWindow
+    .location
+    .reload();
+
+}, 300000);
+
+/* FULLSCREEN */
+function toggleFullscreen(){
+
+    const dashboard =
+    document.getElementById("dashboard");
+
+    if(!document.fullscreenElement){
+
+        dashboard.requestFullscreen();
+
+    }else{
+
+        document.exitFullscreen();
+
+    }
+
+}
+
+</script>
+
+</body>
+</html>
